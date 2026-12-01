@@ -1,0 +1,84 @@
+mysql> use practise;
+Database changed
+mysql> create table account(id int primary key,name varchar(45),loan_amount int,emi_amount int,total_emi int,emi_paid int);
+Query OK, 0 rows affected (40.36 sec)
+
+mysql>
+mysql> INSERT INTO account
+    -> (customer_name, loan_amount, emi_amount, total_emi, emi_paid)
+    -> VALUES
+    -> ('Rahul', 100000, 5000, 20, 10),
+    -> ('Amit', 150000, 5000, 30, 30),
+    -> ('Priya', 200000, 10000, 20, 15),
+    -> ('Neha', 100000, 5000, 20, 0),
+    -> ('Rohit', 150000, 5000, 30, 20);
+ERROR 1054 (42S22): Unknown column 'customer_name' in 'field list'
+mysql> INSERT INTO account
+    -> VALUES
+    -> (1, 'Rahul', 100000, 5000, 20, 10),
+    -> (2, 'Amit', 150000, 5000, 30, 30),
+    -> (3, 'Priya', 200000, 10000, 20, 15),
+    -> (4, 'Neha', 100000, 5000, 20, 0),
+    -> (5, 'Rohit', 150000, 5000, 30, 20);
+Query OK, 5 rows affected (1.06 sec)
+Records: 5  Duplicates: 0  Warnings: 0
+
+mysql> select * from account;
++----+-------+-------------+------------+-----------+----------+
+| id | name  | loan_amount | emi_amount | total_emi | emi_paid |
++----+-------+-------------+------------+-----------+----------+
+|  1 | Rahul |      100000 |       5000 |        20 |       10 |
+|  2 | Amit  |      150000 |       5000 |        30 |       30 |
+|  3 | Priya |      200000 |      10000 |        20 |       15 |
+|  4 | Neha  |      100000 |       5000 |        20 |        0 |
+|  5 | Rohit |      150000 |       5000 |        30 |       20 |
++----+-------+-------------+------------+-----------+----------+
+5 rows in set (0.01 sec)
+
+mysql> select id,name,total_emi,emi_paid,(total_emi-emi_paid) as unpaid_emi from accont;
+ERROR 1146 (42S02): Table 'practise.accont' doesn't exist
+mysql>  select id,name,total_emi,emi_paid,(total_emi-emi_paid) as unpaid_emi from account;
++----+-------+-----------+----------+------------+
+| id | name  | total_emi | emi_paid | unpaid_emi |
++----+-------+-----------+----------+------------+
+|  1 | Rahul |        20 |       10 |         10 |
+|  2 | Amit  |        30 |       30 |          0 |
+|  3 | Priya |        20 |       15 |          5 |
+|  4 | Neha  |        20 |        0 |         20 |
+|  5 | Rohit |        30 |       20 |         10 |
++----+-------+-----------+----------+------------+
+5 rows in set (0.46 sec)
+
+mysql> select name , case when emi_paid = total_emi then 'fully paid' when emi_paid = 0 then 'Not paid' else 'partially paid' end as payment_status from account;
++-------+----------------+
+| name  | payment_status |
++-------+----------------+
+| Rahul | partially paid |
+| Amit  | fully paid     |
+| Priya | partially paid |
+| Neha  | Not paid       |
+| Rohit | partially paid |
++-------+----------------+
+5 rows in set (0.09 sec)
+
+mysql> select name , case when emi_paid = total_emi then 'fully_paid' when emi_paid = 0 then 'Not paid' else 'partially paid' end as payment_status , count(*) as total_consumers from account group by payment_status;
+ERROR 1055 (42000): Expression #1 of SELECT list is not in GROUP BY clause and contains nonaggregated column 'practise.account.name' which is not functionally dependent on columns in GROUP BY clause; this is incompatible with sql_mode=only_full_group_by
+mysql>  select name  case when emi_paid = total_emi then 'fully_paid' when emi_paid = 0 then 'Not paid' else 'partially paid' end as payment_status , count(*) as total_consumers from account group by payment_status;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'case when emi_paid = total_emi then 'fully_paid' when emi_paid = 0 then 'Not pai' at line 1
+mysql> SELECT
+    ->     CASE
+    ->         WHEN emi_paid = total_emi THEN 'Fully Paid'
+    ->         WHEN emi_paid = 0 THEN 'Not Paid'
+    ->         ELSE 'Partially Paid'
+    ->     END AS payment_status,
+    ->     COUNT(*) AS total_consumers
+    -> FROM account
+    -> GROUP BY payment_status;
++----------------+-----------------+
+| payment_status | total_consumers |
++----------------+-----------------+
+| Partially Paid |               3 |
+| Fully Paid     |               1 |
+| Not Paid       |               1 |
++----------------+-----------------+
+3 rows in set (0.04 sec)

@@ -1,0 +1,66 @@
+mysql> use practise;
+Database changed
+mysql> create table department(id int primary key,deptName varchar(45));
+Query OK, 0 rows affected (2.43 sec)
+
+mysql> insert into department values(1, 'HR'),(2, 'Developer'),(3, 'Account'),(4, 'Admin'),(5, 'Manager');
+Query OK, 5 rows affected (0.21 sec)
+Records: 5  Duplicates: 0  Warnings: 0
+
+mysql> select * from department;
++----+-----------+
+| id | deptName  |
++----+-----------+
+|  1 | HR        |
+|  2 | Developer |
+|  3 | Account   |
+|  4 | Admin     |
+|  5 | Manager   |
++----+-----------+
+5 rows in set (0.00 sec)
+
+mysql> alter table marksheet add deptID int;
+Query OK, 0 rows affected (0.35 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> select * from marksheet;
++----+--------+--------+------+------+-------+--------+
+| id | rollNo | name   | phy  | chm  | maths | deptID |
++----+--------+--------+------+------+-------+--------+
+|  4 |    104 | Amit   |   88 |   91 |    85 |   NULL |
+|  5 |    105 | Rohit  |   72 |   68 |    70 |   NULL |
+|  6 |    106 | Suresh |   34 |   29 |    41 |   NULL |
+|  7 |    107 | Neha   |   95 |   92 |    96 |   NULL |
+|  8 |    108 | Kavita |   61 |   64 |    58 |   NULL |
+|  9 |    109 | Vikas  |   22 |   31 |    28 |   NULL |
+| 10 |    110 | Pooja  |   79 |   83 |    77 |   NULL |
+| 11 |    111 | Ankit  |   55 |   48 |    52 |   NULL |
+| 12 |    112 | Rahul  |   32 |   35 |    30 |   NULL |
+| 13 |    113 | Sunita |   67 |   71 |    69 |   NULL |
+| 14 |    114 | Manoj  |   40 |   33 |    37 |   NULL |
+| 15 |    115 | Priya  |   90 |   88 |    92 |   NULL |
++----+--------+--------+------+------+-------+--------+
+12 rows in set (0.00 sec)
+
+mysql> update marksheet set deptID = 4 where id = 5;
+Query OK, 1 row affected (0.08 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+mysql> select * from marksheet;
++----+--------+--------+------+------+-------+--------+
+| id | rollNo | name   | phy  | chm  | maths | deptID |
++----+--------+--------+------+------+-------+--------+
+|  4 |    104 | Amit   |   88 |   91 |    85 |   NULL |
+|  5 |    105 | Rohit  |   72 |   68 |    70 |      4 |
+|  6 |    106 | Suresh |   34 |   29 |    41 |   NULL |
+|  7 |    107 | Neha   |   95 |   92 |    96 |   NULL |
+|  8 |    108 | Kavita |   61 |   64 |    58 |   NULL |
+|  9 |    109 | Vikas  |   22 |   31 |    28 |   NULL |
+| 10 |    110 | Pooja  |   79 |   83 |    77 |   NULL |
+| 11 |    111 | Ankit  |   55 |   48 |    52 |   NULL |
+| 12 |    112 | Rahul  |   32 |   35 |    30 |   NULL |
+| 13 |    113 | Sunita |   67 |   71 |    69 |   NULL |
+| 14 |    114 | Manoj  |   40 |   33 |    37 |   NULL |
+| 15 |    115 | Priya  |   90 |   88 |    92 |   NULL |
++----+--------+--------+------+------+-------+--------+
+12 rows in set (0.00 sec)

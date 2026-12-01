@@ -1,0 +1,162 @@
+Enter password: ****
+Welcome to the MySQL monitor.  Commands end with ; or \g.
+Your MySQL connection id is 11
+Server version: 8.0.31 MySQL Community Server - GPL
+
+Copyright (c) 2000, 2022, Oracle and/or its affiliates.
+
+Oracle is a registered trademark of Oracle Corporation and/or its
+affiliates. Other names may be trademarks of their respective
+owners.
+
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+
+mysql> show databases;
++--------------------+
+| Database           |
++--------------------+
+| information_schema |
+| mysql              |
+| performance_schema |
+| sys                |
++--------------------+
+4 rows in set (0.10 sec)
+
+mysql> create database rays;
+Query OK, 1 row affected (1.25 sec)
+
+mysql> show databases;
++--------------------+
+| Database           |
++--------------------+
+| information_schema |
+| mysql              |
+| performance_schema |
+| rays               |
+| sys                |
++--------------------+
+5 rows in set (0.00 sec)
+
+mysql> use rays;
+Database changed
+mysql> create table student(id int primary key,firstname varchar(45),lastname varchar(45),login varchar(45),password(45),dob date);
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '(45),dob date)' at line 1
+mysql> show tables;
+Empty set (0.03 sec)
+
+mysql> create table student(id int primary key,firstname varchar(45),lastname varchar(45),login varchar(45),password(45),dob date);
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '(45),dob date)' at line 1
+mysql> create table student(id int primary key,firstname varchar(45),lastname varchar(45),login varchar(45),password varchar(45), dob date);
+Query OK, 0 rows affected (0.16 sec)
+
+mysql> show tables;
++----------------+
+| Tables_in_rays |
++----------------+
+| student        |
++----------------+
+1 row in set (0.02 sec)
+
+mysql> insert into student values(1,'ram','sharma','ram@gmail.com','pass123','2005-12-05');
+Query OK, 1 row affected (0.10 sec)
+
+mysql> select * from student;
++----+-----------+----------+---------------+----------+------------+
+| id | firstname | lastname | login         | password | dob        |
++----+-----------+----------+---------------+----------+------------+
+|  1 | ram       | sharma   | ram@gmail.com | pass123  | 2005-12-05 |
++----+-----------+----------+---------------+----------+------------+
+1 row in set (0.00 sec)
+
+mysql> insert into student values(2,'sham','panchal','sham@gmail.com','pass345','2004-04-12'),(3,'rohan','mishra','rohan@gmail.com','mis456','2010-10-09');
+Query OK, 2 rows affected (0.10 sec)
+Records: 2  Duplicates: 0  Warnings: 0
+
+mysql> show tables;
++----------------+
+| Tables_in_rays |
++----------------+
+| student        |
++----------------+
+1 row in set (0.00 sec)
+
+mysql> select * from student;
++----+-----------+----------+-----------------+----------+------------+
+| id | firstname | lastname | login           | password | dob        |
++----+-----------+----------+-----------------+----------+------------+
+|  1 | ram       | sharma   | ram@gmail.com   | pass123  | 2005-12-05 |
+|  2 | sham      | panchal  | sham@gmail.com  | pass345  | 2004-04-12 |
+|  3 | rohan     | mishra   | rohan@gmail.com | mis456   | 2010-10-09 |
++----+-----------+----------+-----------------+----------+------------+
+3 rows in set (0.00 sec)
+
+mysql> select firstname from student;
++-----------+
+| firstname |
++-----------+
+| ram       |
+| sham      |
+| rohan     |
++-----------+
+3 rows in set (0.00 sec)
+
+mysql> select lastname,firstname from student;
++----------+-----------+
+| lastname | firstname |
++----------+-----------+
+| sharma   | ram       |
+| panchal  | sham      |
+| mishra   | rohan     |
++----------+-----------+
+3 rows in set (0.00 sec)
+
+mysql> select * from student where firstname = 'ram';
++----+-----------+----------+---------------+----------+------------+
+| id | firstname | lastname | login         | password | dob        |
++----+-----------+----------+---------------+----------+------------+
+|  1 | ram       | sharma   | ram@gmail.com | pass123  | 2005-12-05 |
++----+-----------+----------+---------------+----------+------------+
+1 row in set (0.00 sec)
+
+mysql> insert into student values(4,'tony','stark','tony@gamil.com','ton123','2000-01-09');
+Query OK, 1 row affected (0.06 sec)
+
+mysql> select * from student;
++----+-----------+----------+-----------------+----------+------------+
+| id | firstname | lastname | login           | password | dob        |
++----+-----------+----------+-----------------+----------+------------+
+|  1 | ram       | sharma   | ram@gmail.com   | pass123  | 2005-12-05 |
+|  2 | sham      | panchal  | sham@gmail.com  | pass345  | 2004-04-12 |
+|  3 | rohan     | mishra   | rohan@gmail.com | mis456   | 2010-10-09 |
+|  4 | tony      | stark    | tony@gamil.com  | ton123   | 2000-01-09 |
++----+-----------+----------+-----------------+----------+------------+
+4 rows in set (0.00 sec)
+
+mysql> delete from student where id = 2;
+Query OK, 1 row affected (0.29 sec)
+
+mysql> select * from student;
++----+-----------+----------+-----------------+----------+------------+
+| id | firstname | lastname | login           | password | dob        |
++----+-----------+----------+-----------------+----------+------------+
+|  1 | ram       | sharma   | ram@gmail.com   | pass123  | 2005-12-05 |
+|  3 | rohan     | mishra   | rohan@gmail.com | mis456   | 2010-10-09 |
+|  4 | tony      | stark    | tony@gamil.com  | ton123   | 2000-01-09 |
++----+-----------+----------+-----------------+----------+------------+
+3 rows in set (0.00 sec)
+
+mysql> update set lastname = 'singh' where id = 3;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'set lastname = 'singh' where id = 3' at line 1
+mysql> update student set lastname = 'singh' where id = 3;
+Query OK, 1 row affected (0.10 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+mysql> select * from student;
++----+-----------+----------+-----------------+----------+------------+
+| id | firstname | lastname | login           | password | dob        |
++----+-----------+----------+-----------------+----------+------------+
+|  1 | ram       | sharma   | ram@gmail.com   | pass123  | 2005-12-05 |
+|  3 | rohan     | singh    | rohan@gmail.com | mis456   | 2010-10-09 |
+|  4 | tony      | stark    | tony@gamil.com  | ton123   | 2000-01-09 |
++----+-----------+----------+-----------------+----------+------------+
+3 rows in set (0.00 sec)

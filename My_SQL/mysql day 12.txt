@@ -1,0 +1,356 @@
+
+mysql> use demo;
+Database changed
+mysql> show tbles;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'tbles' at line 1
+mysql> show tables;
++----------------+
+| Tables_in_demo |
++----------------+
+| account        |
+| employee       |
+| marksheet      |
++----------------+
+3 rows in set (0.12 sec)
+
+mysql> select * from employee;
++----+---------------+---------------+--------+
+| id | name          | company       | salary |
++----+---------------+---------------+--------+
+|  1 | Rahul Sharma  | TCS           |  45000 |
+|  2 | Amit Verma    | Infosys       |  55000 |
+|  3 | Priya Singh   | Wipro         |  40000 |
+|  4 | Rahul Sharma  | TCS           |  60000 |
+|  5 | Neha Patel    | HCL           |  50000 |
+|  6 | Amit Verma    | Infosys       |  65000 |
+|  7 | Rohit Kumar   | Tech Mahindra |  35000 |
+|  8 | Sneha Gupta   | TCS           |  48000 |
+|  9 | Vikas Yadav   | Wipro         |  52000 |
+| 10 | Priya Singh   | Infosys       |  58000 |
+| 11 | Ankit Jain    | Accenture     |  70000 |
+| 12 | Pooja Sharma  | HCL           |  42000 |
+| 13 | Rohit Kumar   | TCS           |  55000 |
+| 14 | Karan Mehta   | Capgemini     |  62000 |
+| 15 | Neha Patel    | HCL           |  75000 |
+| 16 | Suresh Patel  | Infosys       |  38000 |
+| 17 | Anjali Mishra | Wipro         |  46000 |
+| 18 | Deepak Singh  | Accenture     |  80000 |
+| 19 | Pooja Sharma  | TCS           |  51000 |
+| 20 | Manish Gupta  | Tech Mahindra |  43000 |
++----+---------------+---------------+--------+
+20 rows in set (0.00 sec)
+
+mysql> create table department(id int primary key, deptName varchar(50));
+Query OK, 0 rows affected (0.31 sec)
+
+mysql> insert into department values(1, 'HR'),(2, 'Developer'),(3, 'Account'),(4, 'Admin'),(5, 'Manager');
+Query OK, 5 rows affected (0.10 sec)
+Records: 5  Duplicates: 0  Warnings: 0
+
+mysql> sleect * from department;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'sleect * from department' at line 1
+mysql> select * from departmnet;
+ERROR 1146 (42S02): Table 'demo.departmnet' doesn't exist
+mysql> select * from department;
++----+-----------+
+| id | deptName  |
++----+-----------+
+|  1 | HR        |
+|  2 | Developer |
+|  3 | Account   |
+|  4 | Admin     |
+|  5 | Manager   |
++----+-----------+
+5 rows in set (0.00 sec)
+
+mysql> alter table employee add deptId int;
+Query OK, 0 rows affected (0.27 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> select * from employee;
++----+---------------+---------------+--------+--------+
+| id | name          | company       | salary | deptId |
++----+---------------+---------------+--------+--------+
+|  1 | Rahul Sharma  | TCS           |  45000 |   NULL |
+|  2 | Amit Verma    | Infosys       |  55000 |   NULL |
+|  3 | Priya Singh   | Wipro         |  40000 |   NULL |
+|  4 | Rahul Sharma  | TCS           |  60000 |   NULL |
+|  5 | Neha Patel    | HCL           |  50000 |   NULL |
+|  6 | Amit Verma    | Infosys       |  65000 |   NULL |
+|  7 | Rohit Kumar   | Tech Mahindra |  35000 |   NULL |
+|  8 | Sneha Gupta   | TCS           |  48000 |   NULL |
+|  9 | Vikas Yadav   | Wipro         |  52000 |   NULL |
+| 10 | Priya Singh   | Infosys       |  58000 |   NULL |
+| 11 | Ankit Jain    | Accenture     |  70000 |   NULL |
+| 12 | Pooja Sharma  | HCL           |  42000 |   NULL |
+| 13 | Rohit Kumar   | TCS           |  55000 |   NULL |
+| 14 | Karan Mehta   | Capgemini     |  62000 |   NULL |
+| 15 | Neha Patel    | HCL           |  75000 |   NULL |
+| 16 | Suresh Patel  | Infosys       |  38000 |   NULL |
+| 17 | Anjali Mishra | Wipro         |  46000 |   NULL |
+| 18 | Deepak Singh  | Accenture     |  80000 |   NULL |
+| 19 | Pooja Sharma  | TCS           |  51000 |   NULL |
+| 20 | Manish Gupta  | Tech Mahindra |  43000 |   NULL |
++----+---------------+---------------+--------+--------+
+20 rows in set (0.00 sec)
+
+mysql> alter table employee add foreign key employee(deptId)  references department(id);
+Query OK, 20 rows affected (0.58 sec)
+Records: 20  Duplicates: 0  Warnings: 0
+
+mysql> select * from employee;
++----+---------------+---------------+--------+--------+
+| id | name          | company       | salary | deptId |
++----+---------------+---------------+--------+--------+
+|  1 | Rahul Sharma  | TCS           |  45000 |   NULL |
+|  2 | Amit Verma    | Infosys       |  55000 |   NULL |
+|  3 | Priya Singh   | Wipro         |  40000 |   NULL |
+|  4 | Rahul Sharma  | TCS           |  60000 |   NULL |
+|  5 | Neha Patel    | HCL           |  50000 |   NULL |
+|  6 | Amit Verma    | Infosys       |  65000 |   NULL |
+|  7 | Rohit Kumar   | Tech Mahindra |  35000 |   NULL |
+|  8 | Sneha Gupta   | TCS           |  48000 |   NULL |
+|  9 | Vikas Yadav   | Wipro         |  52000 |   NULL |
+| 10 | Priya Singh   | Infosys       |  58000 |   NULL |
+| 11 | Ankit Jain    | Accenture     |  70000 |   NULL |
+| 12 | Pooja Sharma  | HCL           |  42000 |   NULL |
+| 13 | Rohit Kumar   | TCS           |  55000 |   NULL |
+| 14 | Karan Mehta   | Capgemini     |  62000 |   NULL |
+| 15 | Neha Patel    | HCL           |  75000 |   NULL |
+| 16 | Suresh Patel  | Infosys       |  38000 |   NULL |
+| 17 | Anjali Mishra | Wipro         |  46000 |   NULL |
+| 18 | Deepak Singh  | Accenture     |  80000 |   NULL |
+| 19 | Pooja Sharma  | TCS           |  51000 |   NULL |
+| 20 | Manish Gupta  | Tech Mahindra |  43000 |   NULL |
++----+---------------+---------------+--------+--------+
+20 rows in set (0.00 sec)
+
+mysql> select * from department;
++----+-----------+
+| id | deptName  |
++----+-----------+
+|  1 | HR        |
+|  2 | Developer |
+|  3 | Account   |
+|  4 | Admin     |
+|  5 | Manager   |
++----+-----------+
+5 rows in set (0.00 sec)
+
+mysql> update employee set deptId = 5 where id = 5;
+Query OK, 1 row affected (0.14 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+mysql> select * from employee;
++----+---------------+---------------+--------+--------+
+| id | name          | company       | salary | deptId |
++----+---------------+---------------+--------+--------+
+|  1 | Rahul Sharma  | TCS           |  45000 |   NULL |
+|  2 | Amit Verma    | Infosys       |  55000 |   NULL |
+|  3 | Priya Singh   | Wipro         |  40000 |   NULL |
+|  4 | Rahul Sharma  | TCS           |  60000 |   NULL |
+|  5 | Neha Patel    | HCL           |  50000 |      5 |
+|  6 | Amit Verma    | Infosys       |  65000 |   NULL |
+|  7 | Rohit Kumar   | Tech Mahindra |  35000 |   NULL |
+|  8 | Sneha Gupta   | TCS           |  48000 |   NULL |
+|  9 | Vikas Yadav   | Wipro         |  52000 |   NULL |
+| 10 | Priya Singh   | Infosys       |  58000 |   NULL |
+| 11 | Ankit Jain    | Accenture     |  70000 |   NULL |
+| 12 | Pooja Sharma  | HCL           |  42000 |   NULL |
+| 13 | Rohit Kumar   | TCS           |  55000 |   NULL |
+| 14 | Karan Mehta   | Capgemini     |  62000 |   NULL |
+| 15 | Neha Patel    | HCL           |  75000 |   NULL |
+| 16 | Suresh Patel  | Infosys       |  38000 |   NULL |
+| 17 | Anjali Mishra | Wipro         |  46000 |   NULL |
+| 18 | Deepak Singh  | Accenture     |  80000 |   NULL |
+| 19 | Pooja Sharma  | TCS           |  51000 |   NULL |
+| 20 | Manish Gupta  | Tech Mahindra |  43000 |   NULL |
++----+---------------+---------------+--------+--------+
+20 rows in set (0.00 sec)
+
+mysql>  update employee set deptId = 4 where id = 5;
+Query OK, 1 row affected (0.07 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+mysql> select * from employee;
++----+---------------+---------------+--------+--------+
+| id | name          | company       | salary | deptId |
++----+---------------+---------------+--------+--------+
+|  1 | Rahul Sharma  | TCS           |  45000 |   NULL |
+|  2 | Amit Verma    | Infosys       |  55000 |   NULL |
+|  3 | Priya Singh   | Wipro         |  40000 |   NULL |
+|  4 | Rahul Sharma  | TCS           |  60000 |   NULL |
+|  5 | Neha Patel    | HCL           |  50000 |      4 |
+|  6 | Amit Verma    | Infosys       |  65000 |   NULL |
+|  7 | Rohit Kumar   | Tech Mahindra |  35000 |   NULL |
+|  8 | Sneha Gupta   | TCS           |  48000 |   NULL |
+|  9 | Vikas Yadav   | Wipro         |  52000 |   NULL |
+| 10 | Priya Singh   | Infosys       |  58000 |   NULL |
+| 11 | Ankit Jain    | Accenture     |  70000 |   NULL |
+| 12 | Pooja Sharma  | HCL           |  42000 |   NULL |
+| 13 | Rohit Kumar   | TCS           |  55000 |   NULL |
+| 14 | Karan Mehta   | Capgemini     |  62000 |   NULL |
+| 15 | Neha Patel    | HCL           |  75000 |   NULL |
+| 16 | Suresh Patel  | Infosys       |  38000 |   NULL |
+| 17 | Anjali Mishra | Wipro         |  46000 |   NULL |
+| 18 | Deepak Singh  | Accenture     |  80000 |   NULL |
+| 19 | Pooja Sharma  | TCS           |  51000 |   NULL |
+| 20 | Manish Gupta  | Tech Mahindra |  43000 |   NULL |
++----+---------------+---------------+--------+--------+
+20 rows in set (0.00 sec)
+
+mysql> update employee set deptId = 2 where id = 9;
+Query OK, 1 row affected (0.09 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+mysql> select * from employee;
++----+---------------+---------------+--------+--------+
+| id | name          | company       | salary | deptId |
++----+---------------+---------------+--------+--------+
+|  1 | Rahul Sharma  | TCS           |  45000 |   NULL |
+|  2 | Amit Verma    | Infosys       |  55000 |   NULL |
+|  3 | Priya Singh   | Wipro         |  40000 |   NULL |
+|  4 | Rahul Sharma  | TCS           |  60000 |   NULL |
+|  5 | Neha Patel    | HCL           |  50000 |      4 |
+|  6 | Amit Verma    | Infosys       |  65000 |   NULL |
+|  7 | Rohit Kumar   | Tech Mahindra |  35000 |   NULL |
+|  8 | Sneha Gupta   | TCS           |  48000 |   NULL |
+|  9 | Vikas Yadav   | Wipro         |  52000 |      2 |
+| 10 | Priya Singh   | Infosys       |  58000 |   NULL |
+| 11 | Ankit Jain    | Accenture     |  70000 |   NULL |
+| 12 | Pooja Sharma  | HCL           |  42000 |   NULL |
+| 13 | Rohit Kumar   | TCS           |  55000 |   NULL |
+| 14 | Karan Mehta   | Capgemini     |  62000 |   NULL |
+| 15 | Neha Patel    | HCL           |  75000 |   NULL |
+| 16 | Suresh Patel  | Infosys       |  38000 |   NULL |
+| 17 | Anjali Mishra | Wipro         |  46000 |   NULL |
+| 18 | Deepak Singh  | Accenture     |  80000 |   NULL |
+| 19 | Pooja Sharma  | TCS           |  51000 |   NULL |
+| 20 | Manish Gupta  | Tech Mahindra |  43000 |   NULL |
++----+---------------+---------------+--------+--------+
+20 rows in set (0.00 sec)
+
+mysql> select * from department;
++----+-----------+
+| id | deptName  |
++----+-----------+
+|  1 | HR        |
+|  2 | Developer |
+|  3 | Account   |
+|  4 | Admin     |
+|  5 | Manager   |
++----+-----------+
+5 rows in set (0.00 sec)
+mysql> select name,company,salary,deptName from employee inner join department on employee.deptId = department.id;
++-------------+---------+--------+-----------+
+| name        | company | salary | deptName  |
++-------------+---------+--------+-----------+
+| Vikas Yadav | Wipro   |  52000 | Developer |
+| Neha Patel  | HCL     |  50000 | Admin     |
++-------------+---------+--------+-----------+
+2 rows in set (0.00 sec)
+
+mysql>  select name,company,salary,deptName from employee left  join department on employee.deptId = department.id;
++---------------+---------------+--------+-----------+
+| name          | company       | salary | deptName  |
++---------------+---------------+--------+-----------+
+| Rahul Sharma  | TCS           |  45000 | NULL      |
+| Amit Verma    | Infosys       |  55000 | NULL      |
+| Priya Singh   | Wipro         |  40000 | NULL      |
+| Rahul Sharma  | TCS           |  60000 | NULL      |
+| Neha Patel    | HCL           |  50000 | Admin     |
+| Amit Verma    | Infosys       |  65000 | NULL      |
+| Rohit Kumar   | Tech Mahindra |  35000 | NULL      |
+| Sneha Gupta   | TCS           |  48000 | NULL      |
+| Vikas Yadav   | Wipro         |  52000 | Developer |
+| Priya Singh   | Infosys       |  58000 | NULL      |
+| Ankit Jain    | Accenture     |  70000 | NULL      |
+| Pooja Sharma  | HCL           |  42000 | NULL      |
+| Rohit Kumar   | TCS           |  55000 | NULL      |
+| Karan Mehta   | Capgemini     |  62000 | NULL      |
+| Neha Patel    | HCL           |  75000 | NULL      |
+| Suresh Patel  | Infosys       |  38000 | NULL      |
+| Anjali Mishra | Wipro         |  46000 | NULL      |
+| Deepak Singh  | Accenture     |  80000 | NULL      |
+| Pooja Sharma  | TCS           |  51000 | NULL      |
+| Manish Gupta  | Tech Mahindra |  43000 | NULL      |
++---------------+---------------+--------+-----------+
+20 rows in set (0.00 sec)
+
+mysql> select * from employee;
++----+---------------+---------------+--------+--------+
+| id | name          | company       | salary | deptId |
++----+---------------+---------------+--------+--------+
+|  1 | Rahul Sharma  | TCS           |  45000 |   NULL |
+|  2 | Amit Verma    | Infosys       |  55000 |   NULL |
+|  3 | Priya Singh   | Wipro         |  40000 |   NULL |
+|  4 | Rahul Sharma  | TCS           |  60000 |   NULL |
+|  5 | Neha Patel    | HCL           |  50000 |      4 |
+|  6 | Amit Verma    | Infosys       |  65000 |   NULL |
+|  7 | Rohit Kumar   | Tech Mahindra |  35000 |   NULL |
+|  8 | Sneha Gupta   | TCS           |  48000 |   NULL |
+|  9 | Vikas Yadav   | Wipro         |  52000 |      2 |
+| 10 | Priya Singh   | Infosys       |  58000 |   NULL |
+| 11 | Ankit Jain    | Accenture     |  70000 |   NULL |
+| 12 | Pooja Sharma  | HCL           |  42000 |   NULL |
+| 13 | Rohit Kumar   | TCS           |  55000 |   NULL |
+| 14 | Karan Mehta   | Capgemini     |  62000 |   NULL |
+| 15 | Neha Patel    | HCL           |  75000 |   NULL |
+| 16 | Suresh Patel  | Infosys       |  38000 |   NULL |
+| 17 | Anjali Mishra | Wipro         |  46000 |   NULL |
+| 18 | Deepak Singh  | Accenture     |  80000 |   NULL |
+| 19 | Pooja Sharma  | TCS           |  51000 |   NULL |
+| 20 | Manish Gupta  | Tech Mahindra |  43000 |   NULL |
++----+---------------+---------------+--------+--------+
+20 rows in set (0.00 sec)
+
+mysql> select * from department;
++----+-----------+
+| id | deptName  |
++----+-----------+
+|  1 | HR        |
+|  2 | Developer |
+|  3 | Account   |
+|  4 | Admin     |
+|  5 | Manager   |
++----+-----------+
+5 rows in set (0.00 sec)
+
+mysql>  select name,company,salary,deptName from employee left  join department on employee.deptId = department.id;
++---------------+---------------+--------+-----------+
+| name          | company       | salary | deptName  |
++---------------+---------------+--------+-----------+
+| Rahul Sharma  | TCS           |  45000 | NULL      |
+| Amit Verma    | Infosys       |  55000 | NULL      |
+| Priya Singh   | Wipro         |  40000 | NULL      |
+| Rahul Sharma  | TCS           |  60000 | NULL      |
+| Neha Patel    | HCL           |  50000 | Admin     |
+| Amit Verma    | Infosys       |  65000 | NULL      |
+| Rohit Kumar   | Tech Mahindra |  35000 | NULL      |
+| Sneha Gupta   | TCS           |  48000 | NULL      |
+| Vikas Yadav   | Wipro         |  52000 | Developer |
+| Priya Singh   | Infosys       |  58000 | NULL      |
+| Ankit Jain    | Accenture     |  70000 | NULL      |
+| Pooja Sharma  | HCL           |  42000 | NULL      |
+| Rohit Kumar   | TCS           |  55000 | NULL      |
+| Karan Mehta   | Capgemini     |  62000 | NULL      |
+| Neha Patel    | HCL           |  75000 | NULL      |
+| Suresh Patel  | Infosys       |  38000 | NULL      |
+| Anjali Mishra | Wipro         |  46000 | NULL      |
+| Deepak Singh  | Accenture     |  80000 | NULL      |
+| Pooja Sharma  | TCS           |  51000 | NULL      |
+| Manish Gupta  | Tech Mahindra |  43000 | NULL      |
++---------------+---------------+--------+-----------+
+20 rows in set (0.00 sec)
+
+mysql> select name,company,salary,deptname from employee right join department on employee.deptId = department.id;
++-------------+---------+--------+-----------+
+| name        | company | salary | deptname  |
++-------------+---------+--------+-----------+
+| NULL        | NULL    |   NULL | HR        |
+| Vikas Yadav | Wipro   |  52000 | Developer |
+| NULL        | NULL    |   NULL | Account   |
+| Neha Patel  | HCL     |  50000 | Admin     |
+| NULL        | NULL    |   NULL | Manager   |
++-------------+---------+--------+-----------+
+5 rows in set (0.00 sec)

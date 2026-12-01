@@ -1,0 +1,58 @@
+mysql> use rays;
+Database changed
+mysql> show tables;
++----------------+
+| Tables_in_rays |
++----------------+
+| employee       |
+| student        |
++----------------+
+2 rows in set (0.01 sec)
+
+mysql> select * from employee;
+Empty set (0.00 sec)
+
+mysql> SHOW COLUMNS from employee;
++--------+-------------+------+-----+---------+-------+
+| Field  | Type        | Null | Key | Default | Extra |
++--------+-------------+------+-----+---------+-------+
+| id     | int         | NO   | PRI | NULL    |       |
+| name   | varchar(45) | YES  |     | NULL    |       |
+| salary | int         | YES  |     | NULL    |       |
+| dob    | date        | YES  |     | NULL    |       |
++--------+-------------+------+-----+---------+-------+
+4 rows in set (0.05 sec)
+
+mysql> insert into employee values(1,'ram',500,'2000-01-19),(2,'sham',600,'2002-01-11),(3,'sam',700,2004-11-13);
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'sham',600,'2002-01-11),(3,'sam',700,2004-11-13)' at line 1
+mysql> insert into employee values(1,'ram',500,'2000-01-19'),(2,'sham',600,'2002-01-11'),(3,'sam',700,'2004-11-13');
+Query OK, 3 rows affected (0.16 sec)
+Records: 3  Duplicates: 0  Warnings: 0
+
+mysql> create table account(int id primary key, password int , name varchar(45));
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'int id primary key, password int , name varchar(45))' at line 1
+mysql> create table account(id int primary key, password int , name varchar(45));
+Query OK, 0 rows affected (0.79 sec)
+
+mysql> insert into account values(1,123,'sham'),(2,456,'sam');
+Query OK, 2 rows affected (0.06 sec)
+Records: 2  Duplicates: 0  Warnings: 0
+
+mysql> select * from account;
++----+----------+------+
+| id | password | name |
++----+----------+------+
+|  1 |      123 | sham |
+|  2 |      456 | sam  |
++----+----------+------+
+2 rows in set (0.00 sec)
+
+mysql> show tables;
++----------------+
+| Tables_in_rays |
++----------------+
+| account        |
+| employee       |
+| student        |
++----------------+
+3 rows in set (0.00 sec)

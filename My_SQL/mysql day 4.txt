@@ -1,0 +1,185 @@
+mysql> create table marksheet(rollno int primary key, name varchar(50),physics int, chemistry int,maths int);
+Query OK, 0 rows affected (1.49 sec)
+
+mysql> insert into marksheet values (1, 'Rahul', 25, 32, 18),(2, 'Amit', 35, 28, 40),(3, 'Priya', 15, 38, 30),(4, 'Neha', 45, 55, 60),(5, 'Rohit', 50, 65, 70),(6, 'Sneha', 60, 58, 72),(7, 'Karan', 68, 75, 55),(8, 'Pooja', 72, 64, 69),(9, 'Anjali', 55, 48, 62),(10, 'Vikas', 85, 90, 88),(11, 'Priyanka', 95, 92, 98),(12, 'Arjun', 90, 85, 95),(13, 'Kavita', 88, 96, 91),(14, 'Sahil', 100, 95, 97),(15, 'Ananya', 94, 89, 100);
+Query OK, 15 rows affected (1.07 sec)
+Records: 15  Duplicates: 0  Warnings: 0
+
+mysql> select * from marksheet;
++--------+----------+---------+-----------+-------+
+| rollno | name     | physics | chemistry | maths |
++--------+----------+---------+-----------+-------+
+|      1 | Rahul    |      25 |        32 |    18 |
+|      2 | Amit     |      35 |        28 |    40 |
+|      3 | Priya    |      15 |        38 |    30 |
+|      4 | Neha     |      45 |        55 |    60 |
+|      5 | Rohit    |      50 |        65 |    70 |
+|      6 | Sneha    |      60 |        58 |    72 |
+|      7 | Karan    |      68 |        75 |    55 |
+|      8 | Pooja    |      72 |        64 |    69 |
+|      9 | Anjali   |      55 |        48 |    62 |
+|     10 | Vikas    |      85 |        90 |    88 |
+|     11 | Priyanka |      95 |        92 |    98 |
+|     12 | Arjun    |      90 |        85 |    95 |
+|     13 | Kavita   |      88 |        96 |    91 |
+|     14 | Sahil    |     100 |        95 |    97 |
+|     15 | Ananya   |      94 |        89 |   100 |
++--------+----------+---------+-----------+-------+
+15 rows in set (0.00 sec)
+
+mysql> select * from marksheet order by asc;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'asc' at line 1
+mysql> select * from marksheet order by physics,chemistry,maths asc;
++--------+----------+---------+-----------+-------+
+| rollno | name     | physics | chemistry | maths |
++--------+----------+---------+-----------+-------+
+|      3 | Priya    |      15 |        38 |    30 |
+|      1 | Rahul    |      25 |        32 |    18 |
+|      2 | Amit     |      35 |        28 |    40 |
+|      4 | Neha     |      45 |        55 |    60 |
+|      5 | Rohit    |      50 |        65 |    70 |
+|      9 | Anjali   |      55 |        48 |    62 |
+|      6 | Sneha    |      60 |        58 |    72 |
+|      7 | Karan    |      68 |        75 |    55 |
+|      8 | Pooja    |      72 |        64 |    69 |
+|     10 | Vikas    |      85 |        90 |    88 |
+|     13 | Kavita   |      88 |        96 |    91 |
+|     12 | Arjun    |      90 |        85 |    95 |
+|     15 | Ananya   |      94 |        89 |   100 |
+|     11 | Priyanka |      95 |        92 |    98 |
+|     14 | Sahil    |     100 |        95 |    97 |
++--------+----------+---------+-----------+-------+
+15 rows in set (0.00 sec)
+mysql> select * from marksheet where physics < 40, maths < 40 , chemistry < 40;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near ', maths < 40 , chemistry < 40' at line 1
+mysql>  select * from marksheet where physics < 40;
++--------+-------+---------+-----------+-------+
+| rollno | name  | physics | chemistry | maths |
++--------+-------+---------+-----------+-------+
+|      1 | Rahul |      25 |        32 |    18 |
+|      2 | Amit  |      35 |        28 |    40 |
+|      3 | Priya |      15 |        38 |    30 |
++--------+-------+---------+-----------+-------+
+3 rows in set (0.00 sec)
+
+mysql>  select * from marksheet where physics < 40 && maths < 40 && chemistry < 40;
++--------+-------+---------+-----------+-------+
+| rollno | name  | physics | chemistry | maths |
++--------+-------+---------+-----------+-------+
+|      1 | Rahul |      25 |        32 |    18 |
+|      3 | Priya |      15 |        38 |    30 |
++--------+-------+---------+-----------+-------+
+2 rows in set, 2 warnings (0.02 sec)
+
+mysql> select * from marksheet where physics >=40 && physics <=75 &&  chemistry >=40 && chemistry <=75  maths>=40 && maths <= 75;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'maths>=40 && maths <= 75' at line 1
+mysql> select * from marksheet where physics >=40 and physics <=75 and  chemistry >=40 and chemistry <=75  maths>=40 and maths <= 75;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'maths>=40 and maths <= 75' at line 1
+mysql>  select * from marksheet where physics >=40 and physics <=75 and  chemistry >=40 and chemistry <=75 and maths>=40 and maths <= 75;
++--------+--------+---------+-----------+-------+
+| rollno | name   | physics | chemistry | maths |
++--------+--------+---------+-----------+-------+
+|      4 | Neha   |      45 |        55 |    60 |
+|      5 | Rohit  |      50 |        65 |    70 |
+|      6 | Sneha  |      60 |        58 |    72 |
+|      7 | Karan  |      68 |        75 |    55 |
+|      8 | Pooja  |      72 |        64 |    69 |
+|      9 | Anjali |      55 |        48 |    62 |
++--------+--------+---------+-----------+-------+
+6 rows in set (0.00 sec)
+
+mysql> select * from employee order by dsc;
+ERROR 1054 (42S22): Unknown column 'dsc' in 'order clause'
+mysql> select * from marksheet order by physics,chemistry,maths desc;
++--------+----------+---------+-----------+-------+
+| rollno | name     | physics | chemistry | maths |
++--------+----------+---------+-----------+-------+
+|      3 | Priya    |      15 |        38 |    30 |
+|      1 | Rahul    |      25 |        32 |    18 |
+|      2 | Amit     |      35 |        28 |    40 |
+|      4 | Neha     |      45 |        55 |    60 |
+|      5 | Rohit    |      50 |        65 |    70 |
+|      9 | Anjali   |      55 |        48 |    62 |
+|      6 | Sneha    |      60 |        58 |    72 |
+|      7 | Karan    |      68 |        75 |    55 |
+|      8 | Pooja    |      72 |        64 |    69 |
+|     10 | Vikas    |      85 |        90 |    88 |
+|     13 | Kavita   |      88 |        96 |    91 |
+|     12 | Arjun    |      90 |        85 |    95 |
+|     15 | Ananya   |      94 |        89 |   100 |
+|     11 | Priyanka |      95 |        92 |    98 |
+|     14 | Sahil    |     100 |        95 |    97 |
++--------+----------+---------+-----------+-------+
+15 rows in set (0.00 sec)
+
+mysql>  select * from marksheet order by physics,chemistry,maths desc;
++--------+----------+---------+-----------+-------+
+| rollno | name     | physics | chemistry | maths |
++--------+----------+---------+-----------+-------+
+|      3 | Priya    |      15 |        38 |    30 |
+|      1 | Rahul    |      25 |        32 |    18 |
+|      2 | Amit     |      35 |        28 |    40 |
+|      4 | Neha     |      45 |        55 |    60 |
+|      5 | Rohit    |      50 |        65 |    70 |
+|      9 | Anjali   |      55 |        48 |    62 |
+|      6 | Sneha    |      60 |        58 |    72 |
+|      7 | Karan    |      68 |        75 |    55 |
+|      8 | Pooja    |      72 |        64 |    69 |
+|     10 | Vikas    |      85 |        90 |    88 |
+|     13 | Kavita   |      88 |        96 |    91 |
+|     12 | Arjun    |      90 |        85 |    95 |
+|     15 | Ananya   |      94 |        89 |   100 |
+|     11 | Priyanka |      95 |        92 |    98 |
+|     14 | Sahil    |     100 |        95 |    97 |
++--------+----------+---------+-----------+-------+
+15 rows in set (0.00 sec)
+
+mysql>  select * from marksheet order by physics,chemistry,maths desc limit 0,5;
++--------+-------+---------+-----------+-------+
+| rollno | name  | physics | chemistry | maths |
++--------+-------+---------+-----------+-------+
+|      3 | Priya |      15 |        38 |    30 |
+|      1 | Rahul |      25 |        32 |    18 |
+|      2 | Amit  |      35 |        28 |    40 |
+|      4 | Neha  |      45 |        55 |    60 |
+|      5 | Rohit |      50 |        65 |    70 |
++--------+-------+---------+-----------+-------+
+5 rows in set (0.00 sec)
+
+mysql> select * from marksheet where physics > 75 && maths > 75 && chemistry > 75 order by physics,chemistry,maths desc;
++--------+----------+---------+-----------+-------+
+| rollno | name     | physics | chemistry | maths |
++--------+----------+---------+-----------+-------+
+|     10 | Vikas    |      85 |        90 |    88 |
+|     13 | Kavita   |      88 |        96 |    91 |
+|     12 | Arjun    |      90 |        85 |    95 |
+|     15 | Ananya   |      94 |        89 |   100 |
+|     11 | Priyanka |      95 |        92 |    98 |
+|     14 | Sahil    |     100 |        95 |    97 |
++--------+----------+---------+-----------+-------+
+6 rows in set, 2 warnings (0.00 sec)
+
+mysql> select * from marksheet where physics > 75 && maths > 75 && chemistry > 75 order by physics desc ,chemistry desc ,maths desc;
++--------+----------+---------+-----------+-------+
+| rollno | name     | physics | chemistry | maths |
++--------+----------+---------+-----------+-------+
+|     14 | Sahil    |     100 |        95 |    97 |
+|     11 | Priyanka |      95 |        92 |    98 |
+|     15 | Ananya   |      94 |        89 |   100 |
+|     12 | Arjun    |      90 |        85 |    95 |
+|     13 | Kavita   |      88 |        96 |    91 |
+|     10 | Vikas    |      85 |        90 |    88 |
++--------+----------+---------+-----------+-------+
+6 rows in set, 2 warnings (0.00 sec)
+
+mysql> select * from marksheet where physics > 75 && maths > 75 && chemistry > 75 order by physics desc ,chemistry desc ,maths desc limit 0,5;
++--------+----------+---------+-----------+-------+
+| rollno | name     | physics | chemistry | maths |
++--------+----------+---------+-----------+-------+
+|     14 | Sahil    |     100 |        95 |    97 |
+|     11 | Priyanka |      95 |        92 |    98 |
+|     15 | Ananya   |      94 |        89 |   100 |
+|     12 | Arjun    |      90 |        85 |    95 |
+|     13 | Kavita   |      88 |        96 |    91 |
++--------+----------+---------+-----------+-------+
+5 rows in set, 2 warnings (0.00 sec)
