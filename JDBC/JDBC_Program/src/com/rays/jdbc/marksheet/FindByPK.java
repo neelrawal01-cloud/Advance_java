@@ -5,7 +5,7 @@ import java.sql.DriverManager;
 import java.sql.ResultSet;
 import java.sql.Statement;
 
-public class FindByPK {
+public class FindByRollNo {
 	public static void main(String[] args) throws Exception {
 
 		Class.forName("com.mysql.cj.jdbc.Driver");
