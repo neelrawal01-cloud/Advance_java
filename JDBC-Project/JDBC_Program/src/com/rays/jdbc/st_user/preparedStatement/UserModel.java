@@ -9,13 +9,15 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 
+import com.rays.jdbc.st_user.util.JDBCDataSource;
+
 public class UserModel {
 	public int add(UserBean bean) throws Exception {
 		Connection con = null;
 
 		try {
-			Class.forName("com.mysql.cj.jdbc.Driver");
-			con = DriverManager.getConnection("jdbc:mysql://localhost:3306/demo", "root", "root");
+			
+			con = JDBCDataSource.getConnection();
 			con.setAutoCommit(false);
 
 			PreparedStatement pmt = con.prepareStatement("insert into st_user values(?,?,?,?,?,?)");
@@ -32,9 +34,9 @@ public class UserModel {
 
 		} catch (SQLException e) {
 			e.printStackTrace();
-			con.rollback();
+			JDBCDataSource.trunRollBack(con);
 		} finally {
-			con.close();
+			JDBCDataSource.closeConnection(con);
 
 		}
 		return bean.getId();
@@ -224,7 +226,7 @@ public class UserModel {
 		} catch (SQLException e) {
 			e.printStackTrace();
 		} finally {
-			con.close();
+		   con.close();
 		}
 		return list;
 	}
