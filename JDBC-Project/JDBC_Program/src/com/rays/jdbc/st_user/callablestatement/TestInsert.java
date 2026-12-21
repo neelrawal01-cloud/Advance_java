@@ -3,7 +3,7 @@ package com.rays.jdbc.st_user.callablestatement;
 import java.sql.CallableStatement;
 import java.sql.Connection;
 import java.sql.DriverManager;
-import java.sql.ResultSet;
+
 
 public class TestInsert {
 public static void main(String[] args) throws Exception {
