@@ -1,5 +1,0 @@
-INDEX VERSION 1.134
-E:\JSP-Servlet\.metadata\.plugins\org.eclipse.jst.jsp.core\jspsearch\4188902216.index
-\Web_projec\src\main\java
-E:\JSP-Servlet\.metadata\.plugins\org.eclipse.jst.jsp.core\jspsearch\3164075880.index
-\Web-project\src\main\java
