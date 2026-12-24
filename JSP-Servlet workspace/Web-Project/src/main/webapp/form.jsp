@@ -4,13 +4,13 @@
 <html>
 <head>
 <meta charset="UTF-8">
-<title>Insert title here</title>
+<title>Registration Form</title>
 </head>
 <body>
 
 	<div align="center">
 
-		<h1>Form</h1>
+		<h1> Registration Form</h1>
 
 		<form action="getform.jsp">
 

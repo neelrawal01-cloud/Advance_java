@@ -4,11 +4,19 @@
 <html>
 <head>
 <meta charset="UTF-8">
-<title>Insert title here</title>
+<title>Details are here</title>
 </head>
 <body>
-	<div align="center">
 
+	<div align="left">
+		<h1>Details for Registration user are :-</h1>
+
+	</div>
+
+
+
+
+	<div align="center">
 		<%
 		String firstname = request.getParameter("firstName");
 		String lastname = request.getParameter("lastName");
